@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        .s1
+        {
+            background-color:rgb(255, 247, 0);
+            height: 60px;
+            text-align: center;
+            border-radius: 10px;
+            padding-top: 15px;
+            
+        }
+        .s11
+        {
+            font-size: xx-large;
+            font-weight: bolder;
+            word-spacing: 19px;
+            letter-spacing: 8px;
+            cursor:default;
+        }
+        .s2
+        {
+            font-size:170%;
+            font-family: Arial, Helvetica, sans-serif;
+            word-spacing: 10px;
+            letter-spacing: 3px;
+            cursor: default;
+            color: #f60381;
+            padding-left: 22px;
+        }
+        .s3
+        {
+            text-align: center;
+            background-color: rgb(177, 245, 7);
+            height: 310px;
+            margin-left: 440px;
+            margin-right: 400px;
+            padding-top: 1px;
+            border-radius: 10px;
+        }
+        .s4
+        {
+            font-family:Arial, Helvetica, sans-serif;
+            color: blue;
+            font-weight:bolder;
+            cursor: default;
+        }
+        .i1
+        {
+            background-color: black;
+            color: red;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            width: 200px;
+            height: 30px;
+            font-size: larger;
+            border-radius: 10px;
+            cursor:pointer;
+            margin-left: 10px;
+            
+        }
+        .i2
+        {
+            background-color: black;
+            color: red;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            width: 100px;
+            height: 30px;
+            font-size: larger;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .log
+        {
+            position: absolute;
+            right: 90px;
+            top: 30px;
+        }
+        .sig
+        {
+            position: absolute;
+            right: 20px;
+            top: 30px;
+        }
+    </style>
+</head>
+<body bgcolor="rgb(177, 245, 7)">
+    <div class="s1">
+        <div class="s11"><font color="darkblue">SRI</font> <font color="sky-blue">PARAYANA</font> <font color="blue">QUIZ</font></div>
+        <div class="log"><a href="login.html" style="text-decoration: none;background-color: black;font-family: 'Times New Roman', Times, serif;color: red;font-size: large;font-weight: bolder;border-radius: 5px;">Login</a></div>
+        <div class="sig"><a href="register.html" style="text-decoration: none;background-color: black;font-family: 'Times New Roman', Times, serif;color: red;font-size: large;font-weight: bolder;border-radius: 5px;">SignUp</a></div>
+    </div>
+    <br/><br/><br/><br/>
+
+    <div class="s3">
+        <ins style="color: rgb(188, 13, 242);"><h3 class="s2">ENTER CREDENTIALS</h3></ins><br/>
+        <form action="./login" method="get">
+            <div class="s4">Username:</div><input type="text" name="uname" class="i1"/><br/><br/>
+            <div class="s4">Password:</div><input type="password" name="upass" class="i1"/>
+            <input name="man" type="hidden"/>
+            <p id="q1" style="color: crimson;width: 300px;margin-left: 600px;font-weight: bold;font-size: 28px;" align="center"></p>
+            <input type="submit" value="Login" class="i2"/>
+            <div style="font-size: large;">If don't have account?<a href="register.html" style="text-decoration: none;">signup</a></div>
+        </form>
+    </div>
+</body>
+</html>

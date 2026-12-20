@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>EditProfile</title>
+    <style>
+        .s1
+        {
+            background-color:rgb(255, 247, 0);
+            height: 60px;
+            text-align: center;
+            border-radius: 10px;
+            padding-top: 15px;
+            
+        }
+        .s11
+        {
+            font-size: xx-large;
+            font-weight: bolder;
+            word-spacing: 19px;
+            letter-spacing: 8px;
+            cursor:default;
+        }
+        .s2
+        {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+        }
+        .s3
+        {
+            position: absolute;
+            left:8px;
+            top: 30px;
+            font-weight: bold;
+            font-size: larger;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .drop
+        {
+            display: none;
+            position: absolute;
+            background-color: yellow;
+            min-width: 150px;
+        }
+        .drop a 
+        {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+            opacity: 0.5;
+            transition: 0.3s;
+        }
+        .s3:hover .drop
+        {
+            display: block;
+        }
+        .drop a:hover
+        {
+            opacity: 1;
+        }
+        .pro
+        {
+            background-color: aliceblue;
+            height: 620px;
+            border-radius: 10px;
+            margin-left: 210px;
+            margin-right: 210px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body bgcolor="rgb(177, 245, 7)">
+    <div class="s1">
+        <div>
+            <font class="s11"><font color="darkblue">SRI</font> <font color="sky-blue">PARAYANA</font> <font color="blue">QUIZ</font></font>
+        </div>
+        <div class="s2">
+            <a href="login.html" style="text-decoration: none;background-color: black;font-family: 'Times New Roman', Times, serif;color: red;font-size: large;font-weight: bolder;border-radius: 5px;">Logout</a>
+        </div>
+    </div>
+    <br/>
+    <div class="pro">
+        <div style="word-spacing: 3px;letter-spacing: 2px;padding-top: 35px;font-family: Arial, Helvetica, sans-serif;font-size: 30px;font-weight: bolder;">MY PROFILE</div>
+        <div><br/><img src="img_1.png" border="4px black solid" width="100px" id="profile" style="border-radius: 50%;"/>
+            <label for="upload">
+                <img src="img_2.png" width="20px" style="cursor: pointer;"/>
+            </label>
+            <input type="file" id="upload" accept="image/*" hidden>
+        </div>
+        <div style="font-weight: bolder;font-size: 20px;"><br/><font id="name"></font><br/><br/>Student</div>
+        <hr style="height: 3px;background-color: black; border: none;">
+        <br/>
+    <form action="./edit" method="get">
+        <div style="position: absolute;left: 300px;font-weight: bolder;font-size: 22px;">Username<br/><br/>Email</div>
+        <div style="position: absolute;right: 340px;font-weight: bolder;font-size: 19px;font-family:Georgia, 'Times New Roman', Times, serif;">
+        	<input type="text" id="uname" name="uname" style="font-weight: bolder;border: 2px black solid;"/><br/><br/>
+        	<input type="text" id="email" name="email" style="font-weight: bolder;border: 2px black solid;"/>
+        </div>
+        <input type="hidden" id="nameValue" name="name"/>
+        <br/><br/><br/><br/><br/>
+        <hr style="height: 3px;background-color: black; border: none;">
+            <br/>
+            <input type="submit" value="Confirm" style="width: 100px;background-color: aliceblue;border: 5px black solid;font-weight: bolder;cursor: pointer;height: 50px;font-size: larger;"/>
+     </form>
+    </div>
+    <script>
+		fetch("getName")
+		.then(response => response.text())
+		.then(dat => {
+            let data=dat.split("\n");
+		    document.getElementById("name").textContent=data[0];
+		    document.getElementById("nameValue").value = data[0];
+            document.getElementById("uname").value=data[1];
+            document.getElementById("email").value=data[2];
+		});
+
+        document.getElementById("upload").onchange = function(event)
+        {
+            let file = event.target.files[0];
+
+            if(file)
+            {
+                document.getElementById("profile").src =
+                    URL.createObjectURL(file);
+            }
+        };
+	</script>
+</body>
+</html>
